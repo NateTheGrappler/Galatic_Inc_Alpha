@@ -107,8 +107,7 @@ https://github.com/user-attachments/assets/88a61ad9-3581-477f-a237-35887e506972
 
 Each animation is a horizontal sprite strip. An `Animation` knows how many frames the strip holds and how many game frames to show each one for, and advances the sprite's texture rectangle across the strip, looping or stopping at the end.
 
-<!-- TODO: one of your sprite strips, to show what a strip looks like -->
-![Sprite strip](docs/sprite-strip.png)
+![Sprite strip](assets/textures/SquidRotate.png)
 
 ### Levels
 
