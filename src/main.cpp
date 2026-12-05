@@ -5,7 +5,6 @@
 
 int main()
 {
-	
 	Game g("assets.txt");
 	g.run();
 }

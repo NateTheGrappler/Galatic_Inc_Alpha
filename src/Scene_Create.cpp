@@ -13,8 +13,9 @@
 #include <unordered_set>
 #ifdef _WIN32
 #include <windows.h>
-#endif
 #include <shlobj.h>
+#endif
+#include <cstdlib>
 
 
 Scene_Create::Scene_Create(Game& gameEngine) 
@@ -1490,14 +1491,20 @@ Vec2f Scene_Create::gridToWorldCoordinates(const Vec2f& gridPos, std::shared_ptr
 
 std::string Scene_Create::getLevelsDirectory()
 {
+#ifdef _WIN32
 	char appDataPath[MAX_PATH];
 	SHGetFolderPathA(NULL, CSIDL_APPDATA, NULL, 0, appDataPath);
-
-	std::string levelsPath = std::string(appDataPath) + "\\Galactic_Ink\\createdLevels\\";
-	//std::cout << levelsPath << std::endl;
+	std::filesystem::path base = appDataPath;
+#else
+	// Linux/macOS: follow the XDG spec -> ~/.local/share
+	const char* xdg  = std::getenv("XDG_DATA_HOME");
+	const char* home = std::getenv("HOME");
+	std::filesystem::path base = xdg ? std::filesystem::path(xdg)
+	                           : std::filesystem::path(home ? home : ".") / ".local" / "share";
+#endif
+	std::filesystem::path levelsPath = base / "Galactic_Ink" / "createdLevels";
 	std::filesystem::create_directories(levelsPath);
-
-	return levelsPath;
+	return (levelsPath / "").string();   // trailing separator, like before
 }
 
 const std::string Scene_Create::checkTypeOfTile(const std::string& tag)

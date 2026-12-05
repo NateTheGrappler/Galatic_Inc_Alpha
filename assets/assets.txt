@@ -2,7 +2,7 @@ Texture   IdleSquidTex      assets/textures/IdleSquid.png
 Texture   JumpSquidTex		assets/textures/squidJump.png
 Texture   ShootSquidTex		assets/textures/squidShoot.png
 Texture   ShootVertText		assets/textures/squidShootVert.png
-Texture   SquidRotateTex	assets/textures/squidRotate.png
+Texture   SquidRotateTex	assets/textures/SquidRotate.png
 Texture   RunSquidTex		assets/textures/squidRun2.png
 Texture   DiedSquidText		assets/textures/squidDied.png
 Texture   HurtSquidText		assets/textures/squidHurt.png
@@ -13,7 +13,7 @@ Texture   InkBallVerti      assets/textures/InkBall2Verti.png
 Texture   InkBallHitVerti   assets/textures/InkBall2vertiHit.png
 Texture   tentacleIdle      assets/textures/tentacleIdle.png
 Texture   tentacleDied      assets/textures/tentacleDied.png
-Texture   SquidPushIdle     assets/textures/SquidPushIdle.png
+Texture   SquidPushIdle     assets/textures/squidPushIdle.png
 Texture   SquidPushWalk     assets/textures/SquidPushWalk.png
 Texture   SquidHoldIdle     assets/textures/SquidHoldIdle.png
 Texture   SquidHoldWalk     assets/textures/SquidHoldWalk.png
@@ -25,7 +25,7 @@ Texture   JumpParticle      assets/textures/JumpParticle.png
 
 Texture   TallMushroomIdle  assets/textures/TallMushroomIdle.png
 Texture   TallMushroomHurt  assets/textures/TallMushroomHurt.png
-Texture   TallMushroomDead  assets/textures/tallMushroomDeath.png
+Texture   TallMushroomDead  assets/textures/TallMushroomDeath.png
 Texture   spinShroomIdle    assets/textures/spinShroomIdle.png
 Texture   spinShroomHurt    assets/textures/spinShroomBackNFortht.png
 Texture   spinShroomAttack  assets/textures/spinAttack.png
@@ -34,7 +34,7 @@ Texture   spinShroomWalk   assets/textures/spinWalk.png
 
 
 Texture   alienRocksTex		assets/textures/alienRocks.png
-Texture   purpleSteelTex	assets/textures/purpleSteel.png
+Texture   purpleSteelTex	assets/textures/PurpleSteel.png
 Texture   alienDirtTex		assets/textures/alienDirt.png
 Texture   alienEgg			assets/textures/EggSprite.png
 Texture   moonTex			assets/textures/moonDecoration.png
@@ -87,8 +87,8 @@ Texture   MainMenuBG		assets/textures/mainMenuBG.png
 Texture   TitleText 		assets/textures/GalacticInkTitle.png
 Texture   ShipIdle          assets/textures/spaceShipIdle.png
 Texture   ShipIdleLarge     assets/textures/spaceShipIdleLarge.png
-Texture   ShipBeamDown      assets/textures/spaceShipBeamDown.png
-Texture   ShipBeamDownL     assets/textures/spaceShipBeamDownLarge.png
+Texture   ShipBeamDown      assets/textures/SpaceShipBeamDown.png
+Texture   ShipBeamDownL     assets/textures/SpaceShipBeamDownLarge.png
 
 
 Texture   wKey				assets/textures/KeyW.png
@@ -198,6 +198,6 @@ Animation ShiftKey         LShiftKey          2    40
 Animation RightClick       RightClick         2    40
 Animation LeftClick        LeftClick          2    40
 
-Font      GridFont         assets\fonts\arialnarrow.ttf
-Font      retroFont        assets\fonts\RetroGaming.ttf
-Font      mainMenuFont     assets\fonts\mainMenuFont.ttf
+Font      GridFont         assets/fonts/arialnarrow.ttf
+Font      retroFont        assets/fonts/RetroGaming.ttf
+Font      mainMenuFont     assets/fonts/mainMenuFont.ttf

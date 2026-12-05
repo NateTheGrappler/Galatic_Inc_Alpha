@@ -10,7 +10,11 @@
 #include <iostream>
 #include <fstream>
 #include <unordered_map> 
+#ifdef _WIN32
+#include <windows.h>
 #include <shlobj.h>
+#endif
+#include <cstdlib>
 
 Scene_Menu::Scene_Menu(Game& gameEngine)
     : Scene(gameEngine)
@@ -670,12 +674,18 @@ void Scene_Menu::onEnd()
 
 std::string Scene_Menu::getLevelsDirectory()
 {
-    char appDataPath[MAX_PATH];
-    SHGetFolderPathA(NULL, CSIDL_APPDATA, NULL, 0, appDataPath);
-
-    std::string levelsPath = std::string(appDataPath) + "\\Galactic_Ink\\createdLevels\\";
-    //std::cout << levelsPath << std::endl;
-    std::filesystem::create_directories(levelsPath);
-
-    return levelsPath;
+#ifdef _WIN32
+	char appDataPath[MAX_PATH];
+	SHGetFolderPathA(NULL, CSIDL_APPDATA, NULL, 0, appDataPath);
+	std::filesystem::path base = appDataPath;
+#else
+	// Linux/macOS: follow the XDG spec -> ~/.local/share
+	const char* xdg  = std::getenv("XDG_DATA_HOME");
+	const char* home = std::getenv("HOME");
+	std::filesystem::path base = xdg ? std::filesystem::path(xdg)
+	                           : std::filesystem::path(home ? home : ".") / ".local" / "share";
+#endif
+	std::filesystem::path levelsPath = base / "Galactic_Ink" / "createdLevels";
+	std::filesystem::create_directories(levelsPath);
+	return (levelsPath / "").string();   // trailing separator, like before
 }
