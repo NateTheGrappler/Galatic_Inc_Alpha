@@ -7,13 +7,15 @@
 </p>
 
 <p align="center">
-  <!-- TODO: add your two YouTube links -->
   <a href="https://www.youtube.com/watch?v=j2xDgGS39v0"><strong>Devlog 1</strong></a> ·
   <a href="https://www.youtube.com/watch?v=wygFRa5g--I&t=371s"><strong>Devlog 2</strong></a>
 </p>
 
-<!-- TODO: gameplay GIF — running, jumping, throwing a box, an enemy spotting you -->
-![Gameplay](docs/gameplay.gif)
+
+
+https://github.com/user-attachments/assets/9ea831f9-8da6-4cca-bd0e-c63bb76ecd4b
+
+
 
 ## Overview
 
@@ -43,8 +45,8 @@ Every sprite and animation in the game is hand-drawn.
 - **Built-in level editor:** place, move and scale tiles, enemies and decorations in an ImGui editor, then save and play your level from the main menu
 - **Debug views:** toggle textures, collision boxes, the tile grid, raycasts and an FPS counter at runtime
 
-<!-- TODO: screenshot — collision boxes + raycasts debug view turned on -->
-![Debug view](docs/debug-view.png)
+<img width="1285" height="773" alt="Screenshot_20261204_234135" src="https://github.com/user-attachments/assets/08eba239-9248-497a-bc6c-ef39f5c76b8a" />
+
 
 ## Architecture
 
@@ -95,8 +97,11 @@ Collision uses axis-aligned bounding boxes. Comparing the overlap this frame wit
 
 States like running, jumping, pushing or holding a box are `enum`s rather than strings. With many moving boxes on screen, comparing strings every frame became a real cost, and switching to enums fixed it.
 
-<!-- TODO: GIF of pushing, picking up and throwing a box -->
-![Box physics](docs/boxes.gif)
+
+
+https://github.com/user-attachments/assets/88a61ad9-3581-477f-a237-35887e506972
+
+
 
 ### Animation
 
@@ -124,7 +129,11 @@ This follows the type of `TYPE GRIDX, GRIDY, CX, CY, SCALEX, SCALEY, SPEED, MAXS
 
 `Scene_Create` is a full level editor built with Dear ImGui. Pick a sprite from the sprite tab (hovering shows a preview), click to place it on the grid, and adjust its scale and properties from the panel. Moving objects get waypoints placed directly in the level. Levels are saved as the same text format the game reads, and saved levels show up in the main menu, ready to play.
 
-![Level editor](docs/editor.gif)
+
+
+https://github.com/user-attachments/assets/35beee7b-76ad-47e2-9de2-00cfab679680
+
+
 
 **Editor controls:** mouse wheel to zoom, hold right-click and move to pan, `G` to toggle the grid, `Esc` to return to the menu. A built-in guide tab explains the rest.
 
